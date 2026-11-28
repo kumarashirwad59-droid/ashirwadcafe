@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Ashirwad Cafe Management System
 
 A complete, modern, responsive **Cafe Management System** built with **HTML5, CSS3, JavaScript, Python Flask, and MySQL** across 7 structured development phases for a B.Tech CSE college project.
@@ -94,3 +95,6 @@ Open your browser to:
 - **`ModuleNotFoundError: No module named 'flask'`**: Activate your virtual environment (`.\venv\Scripts\Activate.ps1`) and run `pip install -r backend\requirements.txt`.
 - **MySQL Connection Refused**: Ensure the MySQL80 Windows service is running, verify port `3306` and password in `.env`, and confirm `database/cafe_management.sql` was executed in MySQL Workbench.
 - **Port 5000 In Use**: Change `port=5000` in `backend/app.py` or close the conflicting process.
+=======
+# ashirwadcafe
+>>>>>>> a093f6ebf90a79abfdc53c7e4acdbcd387582a44
