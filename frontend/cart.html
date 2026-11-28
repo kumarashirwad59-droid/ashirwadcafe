@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart &amp; Bill | Ashirwad Cafe</title>
+  <!-- Google Fonts for warm cafe typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Ashirwad Cafe Home">
+        <span class="brand-icon" aria-hidden="true">&#9749;</span>
+        <span class="brand-text">
+          <strong>Ashirwad</strong> Cafe
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Menu</a>
+        <a href="cart.html" class="nav-link active">Cart</a>
+        <a href="checkout.html" class="nav-link">Orders</a>
+        <a href="index.html#categories" class="nav-link">Categories</a>
+        <a href="index.html#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-auth-area" id="nav-auth-area"></div>
+        <a href="cart.html" class="cart-btn" aria-label="Shopping Cart">
+          <span class="cart-icon" aria-hidden="true">&#128722;</span>
+          <span class="cart-label">Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Toggle Navigation Menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE BANNER ==================== -->
+  <section class="page-banner">
+    <div class="container banner-inner">
+      <div>
+        <span class="section-eyebrow">Live Order Summary</span>
+        <h1>Shopping Cart &amp; Automatic Bill</h1>
+        <p>
+          Adjust quantities, edit add-ons, apply coupons, and view your real-time GST &amp; grand total.
+        </p>
+      </div>
+      <div class="menu-count-pill" id="cart-items-pill">
+        0 items in cart
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CART & BILL CALCULATION ==================== -->
+  <main class="section cart-main">
+    <div class="container">
+      <!-- Empty Cart View -->
+      <div class="empty-state hidden" id="cart-empty-view">
+        <div class="empty-icon" aria-hidden="true">&#128722;</div>
+        <h3>Your shopping cart is empty</h3>
+        <p>
+          Add delicious coffees, snacks, or meals from our menu — or load the example order to test live billing.
+        </p>
+        <div class="empty-actions-row">
+          <a href="menu.html" class="btn btn-primary">Explore Food Menu</a>
+          <button type="button" class="btn btn-outline" id="load-example-bill-btn">
+            Load Example Bill (&#8377;619)
+          </button>
+        </div>
+      </div>
+
+      <!-- Populated Cart Two-Column Layout -->
+      <div class="cart-layout" id="cart-populated-view">
+        <!-- LEFT COLUMN: CART ITEMS -->
+        <section class="cart-items-panel" aria-label="Cart Items">
+          <div class="panel-header-row">
+            <div>
+              <h2>Selected Items (<span id="cart-line-count">0</span>)</h2>
+              <p class="section-hint">Review food items, add-on charges, and special instructions</p>
+            </div>
+            <div class="panel-header-btns">
+              <button type="button" class="btn btn-outline btn-sm" id="load-demo-inline-btn">
+                Load Example Bill
+              </button>
+              <button type="button" class="btn btn-danger-outline btn-sm" id="cart-clear-all-btn">
+                Clear Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="cart-page-list" id="cart-page-items">
+            <!-- Populated dynamically by script.js -->
+          </div>
+
+          <div class="cart-continue-bar">
+            <a href="menu.html" class="btn btn-outline btn-sm">&larr; Add More Items from Menu</a>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: AUTOMATIC BILL CALCULATION -->
+        <aside class="bill-panel" aria-label="Bill Summary">
+          <div class="bill-card">
+            <div class="bill-card-head">
+              <h2>Bill Summary</h2>
+              <span class="calc-status-badge" id="backend-sync-status">Live JS Calculation</span>
+            </div>
+
+            <!-- Configurable Packaging Charges -->
+            <div class="bill-control-group">
+              <label class="bill-control-label">Service &amp; Packaging Charges</label>
+              <div class="packaging-toggle-group">
+                <button
+                  type="button"
+                  class="pack-option-btn active"
+                  data-pack-mode="takeaway"
+                  id="pack-takeaway-btn"
+                >
+                  Takeaway (+&#8377;<span id="pack-takeaway-amount-label">10</span>)
+                </button>
+                <button
+                  type="button"
+                  class="pack-option-btn"
+                  data-pack-mode="dinein"
+                  id="pack-dinein-btn"
+                >
+                  Dine-In (&#8377;0)
+                </button>
+              </div>
+              <div class="packaging-config-row" id="packaging-config-row">
+                <label for="packaging-charge-input">Configurable Packaging Fee (&#8377;):</label>
+                <input
+                  type="number"
+                  id="packaging-charge-input"
+                  min="0"
+                  max="100"
+                  step="5"
+                  value="10"
+                />
+              </div>
+            </div>
+
+            <!-- Discount / Coupon Code -->
+            <div class="bill-control-group">
+              <label class="bill-control-label" for="coupon-input">Discount / Coupon Code</label>
+              <div class="coupon-input-row">
+                <input
+                  type="text"
+                  id="coupon-input"
+                  placeholder="Enter code (e.g., CAFE10)"
+                  autocomplete="off"
+                />
+                <button type="button" class="btn btn-primary btn-sm" id="apply-coupon-btn">
+                  Apply
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline btn-sm hidden"
+                  id="remove-coupon-btn"
+                >
+                  Remove
+                </button>
+              </div>
+              <p class="coupon-feedback" id="coupon-feedback"></p>
+
+              <div class="coupon-chips">
+                <button type="button" class="coupon-chip" data-code="CAFE10">
+                  CAFE10 (10% Off)
+                </button>
+                <button type="button" class="coupon-chip" data-code="WELCOME50">
+                  WELCOME50 (&#8377;50 Off &bull; Min &#8377;300)
+                </button>
+                <button type="button" class="coupon-chip" data-code="STUDENT15">
+                  STUDENT15 (15% Off &bull; Min &#8377;250)
+                </button>
+              </div>
+            </div>
+
+            <!-- Detailed Automatic Breakdown -->
+            <div class="bill-breakdown">
+              <div class="bill-row">
+                <span>Food Items Base Total</span>
+                <strong id="bill-base-total">&#8377;0</strong>
+              </div>
+              <div class="bill-row">
+                <span>Add-ons Charges</span>
+                <strong id="bill-addons-total">&#8377;0</strong>
+              </div>
+              <div class="bill-row bill-subtotal-row">
+                <span>Subtotal</span>
+                <strong id="bill-subtotal">&#8377;0</strong>
+              </div>
+              <div class="bill-row bill-discount-row hidden" id="bill-discount-row">
+                <span>Coupon Discount (<span id="bill-coupon-label"></span>)</span>
+                <strong id="bill-discount">-&#8377;0</strong>
+              </div>
+              <div class="bill-row">
+                <span>GST (5%)</span>
+                <strong id="bill-gst">&#8377;0</strong>
+              </div>
+              <div class="bill-row">
+                <span>Packaging Charges</span>
+                <strong id="bill-packaging">&#8377;10</strong>
+              </div>
+              <div class="bill-divider"></div>
+              <div class="bill-row bill-grand-total-row">
+                <span>GRAND TOTAL</span>
+                <strong id="bill-grand-total">&#8377;0</strong>
+              </div>
+            </div>
+
+            <div class="bill-actions">
+              <button type="button" class="btn btn-primary btn-block" id="proceed-checkout-btn">
+                Proceed to Checkout &rarr;
+              </button>
+              <p class="bill-note">
+                Choose Dine-In table or Takeaway and track your order status on Checkout.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <a href="index.html" class="brand footer-brand">
+          <span class="brand-icon" aria-hidden="true">&#9749;</span>
+          <span class="brand-text"><strong>Ashirwad</strong> Cafe</span>
+        </a>
+        <p class="footer-note">
+          Fresh Coffee, Tea, Fast Food, Main Course, Desserts &amp; Beverages.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Full Menu</a>
+        <a href="cart.html">Cart &amp; Bill</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <p class="footer-copy">
+        &copy; 2026 Ashirwad Cafe Management System &bull; B.Tech CSE Project
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== FOOD CUSTOMIZATION MODAL (SHARED WITH PHASE 2) ==================== -->
+  <div class="modal-overlay" id="customize-overlay"></div>
+  <div
+    class="customize-modal"
+    id="customize-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-food-name"
+  >
+    <div class="modal-header">
+      <div class="modal-food-preview">
+        <img id="modal-food-image" src="" alt="" />
+        <div>
+          <span class="modal-category-tag" id="modal-food-category">Category</span>
+          <h3 id="modal-food-name">Food Item</h3>
+          <p class="modal-base-price">
+            Original Price: <strong id="modal-food-base-price">&#8377;0</strong>
+          </p>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="icon-close-btn"
+        id="close-customize-btn"
+        aria-label="Close Customization Modal"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p class="modal-food-desc" id="modal-food-desc"></p>
+
+      <div class="customize-section customize-qty-bar">
+        <div>
+          <h4>Quantity</h4>
+          <p class="section-hint">Adjust number of plates / cups</p>
+        </div>
+        <div class="modal-qty-stepper">
+          <button type="button" class="qty-btn-lg" id="modal-qty-minus" aria-label="Decrease quantity">-</button>
+          <span id="modal-qty-value">1</span>
+          <button type="button" class="qty-btn-lg" id="modal-qty-plus" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
+      <div class="customize-section">
+        <div class="customize-section-head">
+          <div>
+            <h4>Add-ons &amp; Extras</h4>
+            <p class="section-hint">Select multiple add-ons (optional)</p>
+          </div>
+          <button type="button" class="text-toggle-btn" id="toggle-all-addons-btn">
+            Show All 10 Add-ons
+          </button>
+        </div>
+        <div class="addons-grid" id="modal-addons-list"></div>
+      </div>
+
+      <div class="customize-section">
+        <h4>Special Instructions</h4>
+        <p class="section-hint">Tap any kitchen preference or write a short note</p>
+        <div class="instructions-chips" id="modal-instructions-list"></div>
+        <input
+          type="text"
+          id="modal-custom-note"
+          class="custom-note-input"
+          maxlength="120"
+          placeholder="Optional note (e.g., serve extra hot, pack separately...)"
+          aria-label="Custom kitchen instruction"
+        />
+      </div>
+
+      <div class="price-breakdown-box">
+        <div class="breakdown-row">
+          <span>Original Price (<span id="bd-qty-1">1</span> &times; <span id="bd-unit-base">&#8377;0</span>)</span>
+          <strong id="bd-base-total">&#8377;0</strong>
+        </div>
+        <div class="breakdown-row">
+          <span>Add-ons Charge (<span id="bd-qty-2">1</span> &times; <span id="bd-unit-addons">&#8377;0</span>)</span>
+          <strong id="bd-addons-total">&#8377;0</strong>
+        </div>
+        <div class="breakdown-divider"></div>
+        <div class="breakdown-row breakdown-total">
+          <span>Customized Total</span>
+          <strong id="bd-grand-total">&#8377;0</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline btn-sm" id="modal-reset-addons-btn">
+        Reset Add-ons
+      </button>
+      <button type="button" class="btn btn-primary" id="modal-confirm-btn">
+        Add to Cart &bull; &#8377;0
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

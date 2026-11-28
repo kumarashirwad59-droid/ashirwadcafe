@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout &amp; Order Tracking | Ashirwad Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Ashirwad Cafe Home">
+        <span class="brand-icon" aria-hidden="true">&#9749;</span>
+        <span class="brand-text">
+          <strong>Ashirwad</strong> Cafe
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Menu</a>
+        <a href="cart.html" class="nav-link">Cart</a>
+        <a href="checkout.html" class="nav-link active">Checkout &amp; Orders</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-auth-area" id="nav-auth-area"></div>
+        <a href="cart.html" class="cart-btn" aria-label="Shopping Cart">
+          <span class="cart-icon" aria-hidden="true">&#128722;</span>
+          <span class="cart-label">Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Toggle Navigation Menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE BANNER ==================== -->
+  <section class="page-banner">
+    <div class="container banner-inner">
+      <div>
+        <span class="section-eyebrow">Phase 4: Order Management</span>
+        <h1>Checkout &amp; Order Tracking</h1>
+        <p>Choose Dine-In or Takeaway, confirm your order, and track live preparation status.</p>
+      </div>
+      <div class="menu-count-pill" id="checkout-user-pill">
+        Guest Mode
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHECKOUT MAIN ==================== -->
+  <main class="section checkout-main">
+    <div class="container">
+      <!-- Login Prompt (Shown when not signed in) -->
+      <div class="auth-gate-card hidden" id="checkout-auth-gate">
+        <div class="empty-icon" aria-hidden="true">&#128274;</div>
+        <h2>Please Login or Register to Continue</h2>
+        <p>
+          Customer details are linked to every order so you can track order status and view your order history.
+        </p>
+        <div class="empty-actions-row">
+          <a href="login.html?next=checkout.html" class="btn btn-primary">Customer Login</a>
+          <a href="register.html?next=checkout.html" class="btn btn-outline">New Customer? Register</a>
+        </div>
+      </div>
+
+      <!-- Signed-in Checkout Workspace -->
+      <div class="hidden" id="checkout-workspace">
+        <!-- Customer Profile Strip -->
+        <div class="customer-profile-bar">
+          <div>
+            <span class="section-eyebrow">Signed-in Customer</span>
+            <h3 id="profile-customer-name">Customer</h3>
+            <p class="profile-meta">
+              Mobile: <strong id="profile-customer-mobile">-</strong> &bull;
+              Email: <strong id="profile-customer-email">-</strong>
+            </p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="checkout-logout-btn">
+            Logout
+          </button>
+        </div>
+
+        <!-- Order Confirmation Banner (Shown immediately after placing an order) -->
+        <div class="order-confirm-card hidden" id="order-confirmation-card">
+          <div class="confirm-badge">&#10004; Order Created</div>
+          <h2>Order ID: <span id="confirm-order-id">ORD-...</span></h2>
+          <p id="confirm-order-summary"></p>
+          <div class="confirm-actions">
+            <button type="button" class="btn btn-primary btn-sm hidden" id="confirm-view-invoice-btn">
+              View &amp; Print Invoice
+            </button>
+            <a href="menu.html" class="btn btn-outline btn-sm">Order More Food</a>
+            <a href="#order-history-section" class="btn btn-outline btn-sm">Track Order Status</a>
+          </div>
+        </div>
+
+        <!-- Checkout Grid (Shown when cart has items) -->
+        <div class="checkout-layout hidden" id="checkout-order-form-wrap">
+          <!-- Left: Dine-In / Takeaway, Table Selection & Payment Method -->
+          <section class="checkout-panel">
+            <h2>1. Select Order Type</h2>
+            <p class="section-hint">Dine-In removes packaging fees; Takeaway includes packaging.</p>
+
+            <div class="order-type-grid">
+              <button
+                type="button"
+                class="order-type-card active"
+                data-order-type="dinein"
+                id="order-type-dinein"
+              >
+                <span class="order-type-icon" aria-hidden="true">&#127869;</span>
+                <div>
+                  <strong>Dine-In</strong>
+                  <span>Enjoy freshly served at your cafe table (&#8377;0 packaging)</span>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="order-type-card"
+                data-order-type="takeaway"
+                id="order-type-takeaway"
+              >
+                <span class="order-type-icon" aria-hidden="true">&#128717;</span>
+                <div>
+                  <strong>Takeaway</strong>
+                  <span>Packed securely for pickup (+&#8377;<span id="checkout-pack-fee-label">10</span> packaging)</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Dine-In Table Selection -->
+            <div class="table-selection-box" id="table-selection-box">
+              <div class="table-box-head">
+                <h3>2. Choose Your Table</h3>
+                <span class="section-hint" id="selected-table-label">No table selected</span>
+              </div>
+              <div class="tables-grid" id="tables-grid">
+                <!-- Populated dynamically by script.js -->
+              </div>
+            </div>
+
+            <div class="form-group checkout-note-group">
+              <label for="checkout-order-note">Order Instructions (Optional)</label>
+              <input
+                type="text"
+                id="checkout-order-note"
+                maxlength="140"
+                placeholder="e.g., Serve drinks first, call upon arrival..."
+              />
+            </div>
+
+            <!-- Phase 5: Payment Options -->
+            <div class="payment-selection-box">
+              <div class="table-box-head">
+                <h3>3. Choose Payment Method</h3>
+                <span class="test-mode-pill">Safe Test Mode Enabled</span>
+              </div>
+              <p class="section-hint">
+                Online payments require verified gateway confirmation before marking Paid.
+              </p>
+
+              <div class="payment-methods-grid">
+                <button
+                  type="button"
+                  class="payment-method-card active"
+                  data-payment-method="Cash"
+                  id="pay-method-cash"
+                >
+                  <span class="payment-icon" aria-hidden="true">&#128181;</span>
+                  <div>
+                    <strong>Cash</strong>
+                    <span>Pay at Cafe Counter</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  class="payment-method-card"
+                  data-payment-method="UPI"
+                  id="pay-method-upi"
+                >
+                  <span class="payment-icon" aria-hidden="true">&#128241;</span>
+                  <div>
+                    <strong>UPI</strong>
+                    <span>GPay / PhonePe / Paytm (Verified)</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  class="payment-method-card"
+                  data-payment-method="Online Payment Gateway"
+                  id="pay-method-gateway"
+                >
+                  <span class="payment-icon" aria-hidden="true">&#128179;</span>
+                  <div>
+                    <strong>Online Gateway</strong>
+                    <span>Cards / NetBanking (Test Mode)</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right: Order Review & Confirm Button -->
+          <aside class="checkout-summary-panel">
+            <div class="bill-card">
+              <div class="bill-card-head">
+                <h2>Order Summary</h2>
+                <a href="cart.html" class="text-toggle-btn">Edit Cart</a>
+              </div>
+
+              <div class="checkout-items-mini" id="checkout-items-mini"></div>
+
+              <div class="bill-breakdown">
+                <div class="bill-row">
+                  <span>Food Items Base Total</span>
+                  <strong id="co-base-total">&#8377;0</strong>
+                </div>
+                <div class="bill-row">
+                  <span>Add-ons Charges</span>
+                  <strong id="co-addons-total">&#8377;0</strong>
+                </div>
+                <div class="bill-row bill-subtotal-row">
+                  <span>Subtotal</span>
+                  <strong id="co-subtotal">&#8377;0</strong>
+                </div>
+                <div class="bill-row bill-discount-row hidden" id="co-discount-row">
+                  <span>Coupon (<span id="co-coupon-code"></span>)</span>
+                  <strong id="co-discount">-&#8377;0</strong>
+                </div>
+                <div class="bill-row">
+                  <span>GST (5%)</span>
+                  <strong id="co-gst">&#8377;0</strong>
+                </div>
+                <div class="bill-row">
+                  <span>Packaging Charges</span>
+                  <strong id="co-packaging">&#8377;0</strong>
+                </div>
+                <div class="bill-divider"></div>
+                <div class="bill-row bill-grand-total-row">
+                  <span>FINAL AMOUNT TO PAY</span>
+                  <strong id="co-grand-total">&#8377;0</strong>
+                </div>
+              </div>
+
+              <p class="form-feedback hidden" id="checkout-error-msg"></p>
+
+              <button type="button" class="btn btn-primary btn-block" id="place-order-btn">
+                Place Order &amp; Generate Invoice
+              </button>
+              <p class="bill-note" id="checkout-pay-note">
+                Cash orders generate a counter invoice with Pending payment status.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Empty Cart Notice on Checkout -->
+        <div class="empty-state hidden" id="checkout-empty-cart-box">
+          <div class="empty-icon" aria-hidden="true">&#127869;</div>
+          <h3>Your cart is currently empty</h3>
+          <p>Browse our menu to start a new Dine-In or Takeaway order.</p>
+          <a href="menu.html" class="btn btn-primary">Browse Menu</a>
+        </div>
+
+        <!-- ==================== CUSTOMER ORDER HISTORY & LIVE TRACKING ==================== -->
+        <section class="order-history-section" id="order-history-section">
+          <div class="panel-header-row">
+            <div>
+              <h2>Your Order History &amp; Live Status</h2>
+              <p class="section-hint">Track real-time status from Pending to Completed</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="refresh-orders-btn">
+              Refresh Status
+            </button>
+          </div>
+
+          <div class="order-history-list" id="order-history-list">
+            <!-- Populated dynamically from customer orders -->
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Full Menu</a>
+        <a href="cart.html">Cart &amp; Bill</a>
+        <a href="checkout.html">Checkout &amp; Orders</a>
+      </div>
+      <p class="footer-copy">
+        &copy; 2026 Ashirwad Cafe Management System &bull; B.Tech CSE Project
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== TEST MODE PAYMENT GATEWAY MODAL (PHASE 5) ==================== -->
+  <div class="modal-overlay" id="gateway-overlay"></div>
+  <div
+    class="customize-modal gateway-modal"
+    id="gateway-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="gw-title"
+  >
+    <div class="modal-header">
+      <div>
+        <span class="test-mode-pill">Safe Development Test Mode</span>
+        <h3 id="gw-title">Verify Online Payment</h3>
+      </div>
+      <button type="button" class="icon-close-btn" id="close-gateway-btn" aria-label="Close Gateway">
+        &times;
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="gw-summary-box">
+        <div class="breakdown-row">
+          <span>Order ID</span>
+          <strong id="gw-order-id">-</strong>
+        </div>
+        <div class="breakdown-row">
+          <span>Invoice Number</span>
+          <strong id="gw-invoice-no">-</strong>
+        </div>
+        <div class="breakdown-row">
+          <span>Payment Method</span>
+          <strong id="gw-method">-</strong>
+        </div>
+        <div class="breakdown-row">
+          <span>Gateway Order Token</span>
+          <strong id="gw-token">-</strong>
+        </div>
+        <div class="breakdown-divider"></div>
+        <div class="breakdown-row breakdown-total">
+          <span>Amount Payable</span>
+          <strong id="gw-amount">&#8377;0</strong>
+        </div>
+      </div>
+
+      <div id="gw-upi-box" class="form-group hidden">
+        <label for="gw-upi-id">Enter UPI ID (Test Mode)</label>
+        <input type="text" id="gw-upi-id" placeholder="e.g., customer@okicici" value="student@upi" />
+        <small class="section-hint">Payee VPA: ashirwadcafe@upi</small>
+      </div>
+
+      <p class="section-hint">
+        Payment will only be marked <strong>Paid</strong> after cryptographic gateway signature verification.
+      </p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-danger-outline btn-sm" id="gw-fail-btn">
+        Simulate Failed Payment
+      </button>
+      <button type="button" class="btn btn-primary" id="gw-success-btn">
+        Verify &amp; Pay (Test Mode)
+      </button>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

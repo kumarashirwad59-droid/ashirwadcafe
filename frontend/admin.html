@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Ashirwad Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Ashirwad Cafe Home">
+        <span class="brand-icon" aria-hidden="true">&#9749;</span>
+        <span class="brand-text">
+          <strong>Ashirwad</strong> Cafe <small class="admin-tag">Admin</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Admin Navigation">
+        <a href="index.html" class="nav-link">Storefront</a>
+        <a href="menu.html" class="nav-link">Live Menu</a>
+        <a href="admin.html" class="nav-link active">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="nav-user-pill hidden" id="admin-user-pill">Admin</span>
+        <button type="button" class="nav-logout-btn hidden" id="admin-logout-btn">Logout</button>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Toggle Navigation Menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ADMIN LOGIN SCREEN ==================== -->
+  <main class="section admin-login-section" id="admin-login-view">
+    <div class="container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <span class="section-eyebrow">Authorized Access Only</span>
+          <h1>Admin Dashboard Login</h1>
+          <p>Sign in with your administrator credentials to manage menu items, orders, and reports.</p>
+        </div>
+
+        <form id="admin-login-form" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="admin-email">Admin Email</label>
+            <input
+              type="email"
+              id="admin-email"
+              placeholder="admin@ashirwadcafe.in"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="admin-password">Password</label>
+            <input
+              type="password"
+              id="admin-password"
+              placeholder="Enter admin password"
+              required
+            />
+          </div>
+
+          <p class="form-feedback hidden" id="admin-login-feedback"></p>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            Sign In to Dashboard
+          </button>
+        </form>
+
+        <div class="admin-demo-hint">
+          <strong>Default Dev Admin:</strong> <code>admin@ashirwadcafe.in</code> / <code>Admin@123</code>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== ADMIN WORKSPACE ==================== -->
+  <main class="admin-workspace hidden" id="admin-workspace">
+    <div class="container admin-shell">
+      <!-- Sidebar Tabs -->
+      <aside class="admin-sidebar" aria-label="Admin Sections">
+        <button type="button" class="admin-tab-btn active" data-tab="overview">Overview &amp; Reports</button>
+        <button type="button" class="admin-tab-btn" data-tab="orders">Order Management</button>
+        <button type="button" class="admin-tab-btn" data-tab="foods">Food &amp; Categories</button>
+        <button type="button" class="admin-tab-btn" data-tab="addons">Add-on Management</button>
+        <button type="button" class="admin-tab-btn" data-tab="tables">Table Management</button>
+        <button type="button" class="admin-tab-btn" data-tab="inventory">Inventory &amp; Stock</button>
+        <button type="button" class="admin-tab-btn" data-tab="customers">Customers</button>
+      </aside>
+
+      <!-- Main Panel Content -->
+      <div class="admin-content">
+        <!-- 1. OVERVIEW & ANALYTICS -->
+        <section class="admin-tab-panel active" id="tab-overview">
+          <div class="admin-panel-head">
+            <div>
+              <h2>Cafe Overview &amp; Revenue Analytics</h2>
+              <p class="section-hint">Live metrics across orders, revenue, customers, and top dishes</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="admin-refresh-btn">
+              Refresh Stats
+            </button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span>Total Orders</span>
+              <strong id="kpi-total-orders">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Today's Sales</span>
+              <strong id="kpi-today-sales">&#8377;0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Monthly Revenue</span>
+              <strong id="kpi-monthly-revenue">&#8377;0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>Total Customers</span>
+              <strong id="kpi-total-customers">0</strong>
+            </div>
+            <div class="kpi-card kpi-warn">
+              <span>Pending Orders</span>
+              <strong id="kpi-pending-orders">0</strong>
+            </div>
+            <div class="kpi-card kpi-good">
+              <span>Completed Orders</span>
+              <strong id="kpi-completed-orders">0</strong>
+            </div>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h3>Sales Report &amp; Revenue Chart</h3>
+                <div class="report-period-tabs">
+                  <button type="button" class="period-btn active" data-period="daily">Daily</button>
+                  <button type="button" class="period-btn" data-period="weekly">Weekly</button>
+                  <button type="button" class="period-btn" data-period="monthly">Monthly</button>
+                </div>
+              </div>
+              <div class="report-summary-strip" id="report-summary-strip">
+                <!-- Populated dynamically -->
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="sales-chart-canvas" width="560" height="220"></canvas>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <h3>Best-Selling Food Items</h3>
+              <p class="section-hint">Ranked by units ordered</p>
+              <div id="best-selling-list" class="best-selling-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. ORDER MANAGEMENT -->
+        <section class="admin-tab-panel" id="tab-orders">
+          <div class="admin-panel-head">
+            <div>
+              <h2>Customer Orders Management</h2>
+              <p class="section-hint">Update order status, inspect items, collect cash payments, or cancel</p>
+            </div>
+            <select id="admin-order-filter" class="admin-select" aria-label="Filter orders by status">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Preparing">Preparing</option>
+              <option value="Ready">Ready</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Service</th>
+                  <th>Total</th>
+                  <th>Payment</th>
+                  <th>Order Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. FOOD & CATEGORY MANAGEMENT -->
+        <section class="admin-tab-panel" id="tab-foods">
+          <div class="admin-panel-head">
+            <div>
+              <h2>Food Menu &amp; Category Management</h2>
+              <p class="section-hint">Add, edit, price, upload images, or toggle availability</p>
+            </div>
+          </div>
+
+          <div class="admin-two-col">
+            <!-- Add / Edit Food Form -->
+            <form id="admin-food-form" class="admin-card admin-form">
+              <h3 id="food-form-title">Add New Food Item</h3>
+              <input type="hidden" id="food-edit-id" />
+
+              <div class="form-group">
+                <label for="food-name">Food Name</label>
+                <input type="text" id="food-name" required placeholder="e.g., Caramel Frappe" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="food-category">Category</label>
+                  <select id="food-category" class="admin-select" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="food-price">Price (&#8377;)</label>
+                  <input type="number" id="food-price" min="1" step="1" required placeholder="120" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="food-desc">Description</label>
+                <input type="text" id="food-desc" placeholder="Short appetizing description" />
+              </div>
+
+              <div class="form-group">
+                <label for="food-image-url">Image Path / URL</label>
+                <input
+                  type="text"
+                  id="food-image-url"
+                  value="../static/images/cappuccino.svg"
+                  placeholder="../static/images/..."
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="food-image-file">Or Upload Food Image</label>
+                <input type="file" id="food-image-file" accept="image/*" />
+              </div>
+
+              <div class="form-row-2">
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="food-available" checked />
+                  Available Now
+                </label>
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="food-featured" />
+                  Chef's Special
+                </label>
+              </div>
+
+              <div class="admin-form-btns">
+                <button type="submit" class="btn btn-primary btn-sm" id="food-save-btn">
+                  Save Food Item
+                </button>
+                <button type="button" class="btn btn-outline btn-sm hidden" id="food-cancel-edit-btn">
+                  Cancel Edit
+                </button>
+              </div>
+            </form>
+
+            <!-- Category Manager -->
+            <div class="admin-card">
+              <h3>Manage Categories</h3>
+              <form id="admin-category-form" class="inline-add-form">
+                <input type="text" id="new-category-name" placeholder="New category name" required />
+                <button type="submit" class="btn btn-primary btn-sm">Add</button>
+              </form>
+              <div id="admin-categories-list" class="category-chips-admin"></div>
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Availability</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-foods-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. ADD-ON MANAGEMENT -->
+        <section class="admin-tab-panel" id="tab-addons">
+          <div class="admin-panel-head">
+            <div>
+              <h2>Add-on &amp; Customization Management</h2>
+              <p class="section-hint">Manage available add-ons and pricing</p>
+            </div>
+          </div>
+
+          <form id="admin-addon-form" class="admin-card admin-inline-card">
+            <input type="hidden" id="addon-edit-id" />
+            <input type="text" id="addon-name" placeholder="Add-on name (e.g., Extra Olives)" required />
+            <input type="number" id="addon-price" min="1" step="1" placeholder="Price (&#8377;)" required />
+            <input type="text" id="addon-categories" placeholder="Categories (e.g., Fast Food,Main Course)" value="All" />
+            <button type="submit" class="btn btn-primary btn-sm" id="addon-save-btn">Save Add-on</button>
+            <button type="button" class="btn btn-outline btn-sm hidden" id="addon-cancel-btn">Cancel</button>
+          </form>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Add-on Name</th>
+                  <th>Price</th>
+                  <th>Applicable Categories</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-addons-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. TABLE MANAGEMENT -->
+        <section class="admin-tab-panel" id="tab-tables">
+          <div class="admin-panel-head">
+            <div>
+              <h2>Cafe Table Management</h2>
+              <p class="section-hint">Add tables and update Dine-In availability</p>
+            </div>
+          </div>
+
+          <form id="admin-table-form" class="admin-card admin-inline-card">
+            <input type="text" id="new-table-name" placeholder="Table Name (e.g., Table 9)" required />
+            <input type="number" id="new-table-capacity" min="1" max="20" value="4" required />
+            <button type="submit" class="btn btn-primary btn-sm">Add Table</button>
+          </form>
+
+          <div class="tables-grid admin-tables-grid" id="admin-tables-grid"></div>
+        </section>
+
+        <!-- 6. INVENTORY & STOCK MANAGEMENT -->
+        <section class="admin-tab-panel" id="tab-inventory">
+          <div class="admin-panel-head">
+            <div>
+              <h2>Inventory &amp; Stock Availability</h2>
+              <p class="section-hint">Monitor ingredient stock levels and low-stock items</p>
+            </div>
+          </div>
+
+          <form id="admin-inventory-form" class="admin-card admin-inline-card">
+            <input type="hidden" id="inv-edit-id" />
+            <input type="text" id="inv-item-name" placeholder="Ingredient / Stock Name" required />
+            <input type="number" id="inv-stock-qty" min="0" step="0.5" placeholder="Qty" required />
+            <input type="text" id="inv-unit" placeholder="Unit (kg, litres, packs)" value="kg" required />
+            <input type="number" id="inv-threshold" min="0" step="0.5" placeholder="Min Alert" value="5" required />
+            <button type="submit" class="btn btn-primary btn-sm" id="inv-save-btn">Save Stock</button>
+            <button type="button" class="btn btn-outline btn-sm hidden" id="inv-cancel-btn">Cancel</button>
+          </form>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Stock Item</th>
+                  <th>Quantity</th>
+                  <th>Min Threshold</th>
+                  <th>Stock Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-inventory-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. CUSTOMER MANAGEMENT -->
+        <section class="admin-tab-panel" id="tab-customers">
+          <div class="admin-panel-head">
+            <div>
+              <h2>Registered Customers</h2>
+              <p class="section-hint">View customer profiles, total orders, and lifetime spend</p>
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Customer Name</th>
+                  <th>Mobile</th>
+                  <th>Email</th>
+                  <th>Orders</th>
+                  <th>Total Spent</th>
+                </tr>
+              </thead>
+              <tbody id="admin-customers-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== ORDER DETAIL MODAL ==================== -->
+  <div class="modal-overlay" id="admin-order-overlay"></div>
+  <div class="customize-modal" id="admin-order-modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <div>
+        <span class="modal-category-tag">Complete Order Details</span>
+        <h3 id="adm-ord-title">Order #...</h3>
+      </div>
+      <button type="button" class="icon-close-btn" id="close-admin-order-btn">&times;</button>
+    </div>
+    <div class="modal-body" id="adm-ord-body"></div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
